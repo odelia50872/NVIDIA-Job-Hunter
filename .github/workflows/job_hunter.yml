@@ -3,7 +3,16 @@ name: NVIDIA Job Hunter
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"
+    # 06:13 UTC = 08:13 בבוקר שעון חורף ישראל
+    # 09:23 UTC = 11:23 בבוקר שעון חורף ישראל
+    # 12:37 UTC = 14:37 בצהריים שעון חורף ישראל
+    # 16:43 UTC = 18:43 בערב שעון חורף ישראל
+    # 19:19 UTC = 21:19 בלילה שעון חורף ישראל
+    - cron: "13 6 * * *"
+    - cron: "23 9 * * *"
+    - cron: "37 12 * * *"
+    - cron: "43 16 * * *"
+    - cron: "19 19 * * *"
 
 permissions:
   contents: write
