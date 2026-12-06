@@ -2,6 +2,7 @@
 import requests
 import time
 
+from zoneinfo import ZoneInfo
 from requests.exceptions import RequestException
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone
@@ -31,13 +32,13 @@ def clean_html(html):
 
 
 def format_date(timestamp):
-    """Convert a timestamp into a readable date."""
+    """Convert a timestamp into a readable date and time (Israel time)."""
     if not timestamp:
         return "Not specified"
 
     return datetime.fromtimestamp(
         timestamp, tz=timezone.utc
-    ).strftime("%Y-%m-%d")
+    ).astimezone(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M")
 
 
 
