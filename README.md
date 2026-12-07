@@ -3,12 +3,12 @@
 Starter project for monitoring NVIDIA early-career opportunities in Israel and sending new matches by Gmail.
 
 ## Current stage
-
-This starter includes:
-- Gmail SMTP notification module (using a Gmail App Password for a prototype).
-- Job filtering rules.
-- Persistent duplicate tracking in `data/seen_jobs.json`.
-- A scheduled GitHub Actions workflow template.
+This project is live and running automatically via GitHub Actions. It includes:
+- Live NVIDIA careers adapter (`agent/job_search.py`) querying NVIDIA's Eightfold careers portal.
+- Rule-based filtering (`agent/job_filter.py`) tailored for student, intern, and junior roles in Israel.
+- Persistent duplicate tracking in `data/seen_jobs.json` committed automatically by GitHub Actions.
+- Automated Gmail SMTP notifications for newly discovered matches.
+- Scheduled GitHub Actions workflow running twice daily (08:00 and 20:00 `Asia/Jerusalem`).
 
 **Important:** NVIDIA's current public careers portal is `https://jobs.nvidia.com/careers` and is powered by Eightfold. The job-source adapter in `agent/job_search.py` is intentionally a safe placeholder until its current public search response/API is inspected and implemented. The program will not pretend that it searched successfully or send false alerts. Do not enable the scheduled workflow until the source adapter is completed and tested.
 
@@ -96,6 +96,6 @@ data/
 - Exclude senior, staff, principal, lead, director and management roles unless a future rule explicitly overrides this.
 - Send only newly discovered matching jobs; suppress repeats by stable job ID or canonical URL.
 
-## Next development milestone
-
-Implement and test the official NVIDIA job-source adapter against live search results. Only after it correctly extracts job ID, title, location, description and application URL should the schedule be enabled.
+## Future enhancements
+- Migrating Gmail authentication from App Password to OAuth 2.0.
+- Adding optional LLM-based job description summarization and skill-matching scores.
